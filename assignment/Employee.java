@@ -2,46 +2,67 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package com.mycompany.assignment7;
+package com.mycompany.assignment8;
 
 /**
  *
  * @author msi
  */
 public class Employee {
-    private String employeeName;
-    private int employeeID;
-    private double salary;
+  private int employeeId;
+    private String name;
+    private double basicSalary;
 
-    public Employee() {
-        employeeName = "";
-        employeeID = 0;
-        salary = 0;
+    public Employee(int employeeId, String name, double basicSalary) {
+        this.employeeId = employeeId;
+        this.name = name;
+        this.basicSalary = basicSalary;
     }
 
-    public Employee(String employeeName, int employeeID, double salary) {
-        this.employeeName = employeeName;
-        this.employeeID = employeeID;
-        this.salary = salary;
+    public int getEmployeeId() {
+        return employeeId;
     }
 
-    public void increaseSalary(double percentage) {
-        salary = salary + salary * percentage / 100;
+    public void setEmployeeId(int employeeId) {
+        this.employeeId = employeeId;
     }
 
-    public boolean isHighSalary() {
-        return salary > 10000;
+    public String getName() {
+        return name;
     }
 
-    public String getEmployeeName() {
-        return employeeName;
+    public void setName(String name) {
+        this.name = name;
     }
 
-    public int getEmployeeID() {
-        return employeeID;
+    public double getBasicSalary() {
+        return basicSalary;
     }
 
-    public double getSalary() {
-        return salary;
+    public void setBasicSalary(double basicSalary) {
+        this.basicSalary = basicSalary;
+    }
+
+    
+    public double calculateSalary() {
+        return basicSalary;
+    }
+
+   
+    public double calculateSalary(double bonus) {
+        return calculateSalary() + bonus;
+    }
+
+   
+    public void displayInfo() {
+        System.out.println("Employee ID: " + employeeId);
+        System.out.println("Name: " + name);
+        System.out.println("Basic Salary: " + basicSalary + " EGP");
+    }
+
+    @Override
+    public String toString() {
+        return "Employee [ID=" + employeeId + ", Name=" + name
+                + ", Basic Salary=" + basicSalary + " EGP]";
     }
 }
